@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -84,16 +84,70 @@ function Logo() {
 
 function SectionHead({ tag, title }: { tag: string; title: ReactNode }) {
   return (
-    <div className="mb-12">
+    <div className="reveal mb-12">
       <p className="font-mono text-sm text-primary">// {tag}</p>
       <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight md:text-5xl">{title}</h2>
     </div>
   );
 }
 
+function ThemeToggle() {
+  const [dark, setDark] = useState(true);
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const d = saved ? saved === "dark" : true;
+    setDark(d);
+    document.documentElement.classList.toggle("dark", d);
+  }, []);
+  const toggle = () => {
+    const d = !dark;
+    setDark(d);
+    document.documentElement.classList.toggle("dark", d);
+    localStorage.setItem("theme", d ? "dark" : "light");
+  };
+  return (
+    <button onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="press grid size-9 place-items-center rounded-md border border-border text-lg">
+      <span key={String(dark)} className="animate-in spin-in-90 fade-in duration-300">{dark ? "☀" : "☾"}</span>
+    </button>
+  );
+}
+
+function useEffects() {
+  const [progress, setProgress] = useState(0);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }),
+      { threshold: 0.12 },
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      setProgress(h > 0 ? scrollY / h : 0);
+    };
+    const onDown = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement).closest(".press") as HTMLElement | null;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) / 2;
+      const s = document.createElement("span");
+      s.className = "ripple";
+      Object.assign(s.style, { width: size + "px", height: size + "px", left: e.clientX - r.left - size / 2 + "px", top: e.clientY - r.top - size / 2 + "px" });
+      el.appendChild(s);
+      setTimeout(() => s.remove(), 600);
+    };
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("pointerdown", onDown);
+    return () => { io.disconnect(); removeEventListener("scroll", onScroll); removeEventListener("pointerdown", onDown); };
+  }, []);
+  return progress;
+}
+
 function Index() {
+  const progress = useEffects();
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
+      <div className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-primary" style={{ transform: `scaleX(${progress})` }} />
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Logo />
@@ -102,9 +156,12 @@ function Index() {
               <a key={h} href={h} className="transition-colors hover:text-foreground">{l}</a>
             ))}
           </nav>
-          <a href="#contact" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
+          <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a href="#contact" className="press rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
             Hire me
           </a>
+          </div>
         </div>
       </header>
 
@@ -122,10 +179,10 @@ function Index() {
             and AI automations that cut manual overhead and help businesses grow.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#work" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">See my work</a>
-            <a href="#contact" className="rounded-md border border-border px-6 py-3 font-semibold transition hover:bg-accent">Get in touch</a>
+            <a href="#work" className="press rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">See my work</a>
+            <a href="#contact" className="press rounded-md border border-border px-6 py-3 font-semibold transition hover:bg-accent">Get in touch</a>
           </div>
-          <div className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
+          <div className="reveal mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
             {STATS.map(([v, l]) => (
               <div key={l} className="bg-card p-6">
                 <div className="font-display text-4xl font-bold text-primary">{v}</div>
@@ -138,9 +195,9 @@ function Index() {
 
       <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
         <SectionHead tag="services" title="What I can automate for you" />
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="reveal grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
-            <div key={s.n} className="group rounded-xl border border-border bg-card p-7 transition hover:border-primary/60">
+            <div key={s.n} className="press group rounded-xl border border-border bg-card p-7 transition hover:border-primary/60">
               <span className="font-mono text-sm text-signal">{s.n}</span>
               <h3 className="mt-4 font-display text-xl font-semibold">{s.t}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
@@ -161,7 +218,7 @@ function Index() {
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <SectionHead tag="experience" title="Work experience" />
-            <div className="relative border-l border-border pl-8">
+            <div className="reveal relative border-l border-border pl-8">
               <span className="absolute -left-[7px] top-1.5 size-3.5 rounded-full border-2 border-primary bg-background" />
               <p className="font-mono text-sm text-primary">2023 — Present</p>
               <h3 className="mt-2 font-display text-2xl font-semibold">Lead Automation Specialist</h3>
@@ -184,7 +241,7 @@ function Index() {
               </ul>
             </div>
           </div>
-          <div className="space-y-6 lg:pt-28">
+          <div className="reveal space-y-6 lg:pt-28">
             <div className="rounded-xl border border-border bg-card p-6">
               <p className="font-mono text-xs text-muted-foreground">CERTIFICATIONS</p>
               <ul className="mt-4 space-y-2.5">
@@ -208,9 +265,9 @@ function Index() {
 
       <section id="work" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
         <SectionHead tag="previous work" title="Project highlights" />
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="reveal grid gap-6 lg:grid-cols-2">
           {PROJECTS.map((p) => (
-            <article key={p.t} className="flex flex-col rounded-xl border border-border bg-card p-8">
+            <article key={p.t} className="press flex flex-col rounded-xl border border-border bg-card p-8">
               <div className="flex flex-wrap gap-2">
                 {p.stack.map((s) => (
                   <span key={s} className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-signal">{s}</span>
@@ -237,9 +294,9 @@ function Index() {
       <section id="testimonials" className="scroll-mt-20 border-y border-border bg-card/40">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <SectionHead tag="testimonials" title="What clients say" />
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="reveal grid gap-6 md:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <figure key={t.a} className="rounded-xl border border-border bg-card p-7">
+              <figure key={t.a} className="press rounded-xl border border-border bg-card p-7">
                 <div className="font-display text-5xl leading-none text-primary">“</div>
                 <blockquote className="mt-2 leading-relaxed">{t.q}</blockquote>
                 <figcaption className="mt-6 text-sm">
@@ -253,7 +310,7 @@ function Index() {
       </section>
 
       <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
-        <div className="rounded-2xl border border-primary/40 bg-card p-10 md:p-14">
+        <div className="reveal rounded-2xl border border-primary/40 bg-card p-10 md:p-14">
           <p className="font-mono text-sm text-primary">// contact</p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight md:text-5xl">
             Let's automate your next bottleneck.
@@ -269,7 +326,7 @@ function Index() {
               ["Upwork", "View profile", "https://www.upwork.com/freelancers/~015d5cc815596d114d"],
               ["OnlineJobs.ph", "View profile", "https://www.onlinejobs.ph/jobseekers/info/5077439"],
             ] as const).map(([l, v, h]) => (
-              <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="rounded-lg border border-border p-4 transition hover:border-primary/60">
+              <a key={l} href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="press rounded-lg border border-border p-4 transition hover:border-primary/60">
                 <div className="font-mono text-xs text-muted-foreground">{l}</div>
                 <div className="mt-1 truncate font-medium">{v}</div>
               </a>
