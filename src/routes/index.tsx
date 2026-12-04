@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import headshot from "@/assets/vincent-headshot.png.asset.json";
+import makeLeadQualification from "@/assets/make-lead-qualification-workflow.png.asset.json";
+import zapierEnrichment from "@/assets/zapier-lead-enrichment-workflow.png.asset.json";
+import zapierAsana from "@/assets/zapier-asana-crm-workflow.png.asset.json";
+import n8nGemini from "@/assets/n8n-gemini-lead-qualification.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,7 +29,7 @@ const NAV = [
 ] as const;
 
 const SERVICES = [
-  { n: "01", t: "Workflow Automation", d: "End-to-end scenarios in Zapier, Make.com and n8n that replace repetitive manual tasks with reliable, autonomous systems." },
+  { n: "01", t: "Workflow and AI Automation", d: "End-to-end scenarios in Zapier, Make.com and n8n that replace repetitive manual tasks with reliable, autonomous systems." },
   { n: "02", t: "API & Webhook Integrations", d: "Custom REST connectors and webhooks that make your apps talk to each other — including legacy internal systems." },
   { n: "03", t: "AI-Powered Automations", d: "OpenAI-driven lead scoring, replies and data handling, with carefully engineered prompts that stay on-brand." },
   { n: "04", t: "CRM Setup & Data Sync", d: "HighLevel and HubSpot pipelines kept in sync with Sheets, Airtable and Notion — no silos, no double entry." },
@@ -38,7 +43,16 @@ const STATS = [
   ["30%", "average overhead saved"],
 ];
 
-const PROJECTS = [
+type Project = {
+  t: string;
+  stack: string[];
+  d: string;
+  points: string[];
+  metric?: [string, string];
+  img?: string;
+};
+
+const PROJECTS: Project[] = [
   {
     t: "Enterprise CRM Data Synchronization",
     stack: ["Make.com", "Custom APIs", "CRM"],
@@ -58,6 +72,50 @@ const PROJECTS = [
       "Custom AI prompts for brand-consistent, human-like email and SMS",
     ],
     metric: ["40%", "sales team efficiency"],
+  },
+  {
+    t: "AI Lead Capture, Qualification & Follow-Up",
+    stack: ["Make.com", "Google Sheets", "AI Agent", "Gmail"],
+    d: "A Make.com scenario that watches an intake form, removes duplicate submissions, then runs an AI agent to qualify every lead before it is routed to the right follow-up.",
+    points: [
+      "Deduplicates each submission against a master record store",
+      "Routes leads to automated email, human review, or an alternative contact",
+      "Retries failed updates so no record is silently dropped",
+    ],
+    img: makeLeadQualification.url,
+  },
+  {
+    t: "Automated Lead Enrichment & Priority Routing",
+    stack: ["Zapier", "Apollo", "Google Sheets", "Slack", "AI by Zapier"],
+    d: "Inbound leads are enriched with company data, then split into priority paths — high-priority prospects get an AI-drafted email and a sales alert, the rest a lightweight notification.",
+    points: [
+      "Enriches every lead with Apollo company data before anyone touches it",
+      "Splits into high and low priority paths with different actions",
+      "Drafts and sends brand-consistent client emails automatically",
+    ],
+    img: zapierEnrichment.url,
+  },
+  {
+    t: "Asana CRM Lead Engagement Workflow",
+    stack: ["Zapier", "Asana", "Google Drive", "Gmail"],
+    d: "Every Asana task update drives the next client action — lead folders, follow-up sequences, quotes, welcome packs and recommendations, all triggered from one board.",
+    points: [
+      "Five paths covering Ready to Start, No Response, Quoted, Approved and Paid & Closed",
+      "Timed follow-up emails with filters so prospects are never chased too often",
+      "Client folders and documents generated without manual setup",
+    ],
+    img: zapierAsana.url,
+  },
+  {
+    t: "AI Lead Qualification with Gemini",
+    stack: ["n8n", "Google Sheets", "Google Gemini"],
+    d: "A Gemini-powered agent reads each new form submission, scores it with structured output, and hands the result to priority-based email and owner notifications.",
+    points: [
+      "Structured output parsing keeps AI scores consistent and machine-readable",
+      "High, medium and low priority leads each get their own email and owner alert",
+      "The agent's reasoning is saved back to the sheet for review",
+    ],
+    img: n8nGemini.url,
   },
 ];
 
@@ -168,19 +226,32 @@ function Index() {
       <section className="relative overflow-hidden">
         <div className="grid-bg absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
         <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-24 md:pt-32">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
-            <span className="size-2 rounded-full bg-primary" /> Available for new projects · Butuan City, PH
-          </p>
-          <h1 className="mt-8 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-            I build systems that do the <span className="text-primary">busywork</span> for you.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            Certified Workflow Automation Specialist. I design scalable Zapier, Make.com and n8n workflows, API integrations
-            and AI automations that cut manual overhead and help businesses grow.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#work" className="press rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">See my work</a>
-            <a href="#contact" className="press rounded-md border border-border px-6 py-3 font-semibold transition hover:bg-accent">Get in touch</a>
+          <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
+                <span className="size-2 rounded-full bg-primary" /> Available for new projects · Butuan City, PH
+              </p>
+              <h1 className="mt-8 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
+                I build systems that do the <span className="text-primary">busywork</span> for you.
+              </h1>
+              <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
+                Certified Workflow and AI Automation Specialist. I design scalable Zapier, Make.com and n8n workflows, API
+                integrations and AI automations that cut manual overhead and help businesses grow.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <a href="#work" className="press rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">See my work</a>
+                <a href="#contact" className="press rounded-md border border-border px-6 py-3 font-semibold transition hover:bg-accent">Get in touch</a>
+              </div>
+            </div>
+            <div className="reveal relative mx-auto w-full max-w-sm lg:max-w-none">
+              <div className="absolute -inset-4 rounded-[2rem] bg-primary/20 blur-3xl" aria-hidden />
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
+                <img src={headshot.url} alt="Vincent Plaza, Workflow and AI Automation Specialist" className="w-full object-cover" />
+              </div>
+              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-card px-4 py-2 font-mono text-xs text-muted-foreground shadow-lg">
+                Workflow &amp; AI Automation
+              </div>
+            </div>
           </div>
           <div className="reveal mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
             {STATS.map(([v, l]) => (
@@ -267,24 +338,33 @@ function Index() {
         <SectionHead tag="previous work" title="Project highlights" />
         <div className="reveal grid gap-6 lg:grid-cols-2">
           {PROJECTS.map((p) => (
-            <article key={p.t} className="press flex flex-col rounded-xl border border-border bg-card p-8">
-              <div className="flex flex-wrap gap-2">
-                {p.stack.map((s) => (
-                  <span key={s} className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-signal">{s}</span>
-                ))}
-              </div>
-              <h3 className="mt-6 font-display text-2xl font-semibold">{p.t}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{p.d}</p>
-              <ul className="mt-5 space-y-2">
-                {p.points.map((x) => (
-                  <li key={x} className="flex gap-3 text-sm"><span className="text-primary">→</span>{x}</li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-8">
-                <div className="flex items-baseline gap-3 border-t border-border pt-6">
-                  <span className="font-display text-4xl font-bold text-primary">{p.metric[0]}</span>
-                  <span className="text-sm text-muted-foreground">{p.metric[1]}</span>
+            <article key={p.t} className="press flex flex-col overflow-hidden rounded-xl border border-border bg-card">
+              {p.img && (
+                <div className="h-64 border-b border-border bg-muted/50 p-4">
+                  <img src={p.img} alt={`${p.t} workflow diagram`} loading="lazy" className="h-full w-full rounded-lg border border-border object-contain" />
                 </div>
+              )}
+              <div className="flex flex-1 flex-col p-8">
+                <div className="flex flex-wrap gap-2">
+                  {p.stack.map((s) => (
+                    <span key={s} className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-signal">{s}</span>
+                  ))}
+                </div>
+                <h3 className="mt-6 font-display text-2xl font-semibold">{p.t}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{p.d}</p>
+                <ul className="mt-5 space-y-2">
+                  {p.points.map((x) => (
+                    <li key={x} className="flex gap-3 text-sm"><span className="text-primary">→</span>{x}</li>
+                  ))}
+                </ul>
+                {p.metric && (
+                  <div className="mt-auto pt-8">
+                    <div className="flex items-baseline gap-3 border-t border-border pt-6">
+                      <span className="font-display text-4xl font-bold text-primary">{p.metric[0]}</span>
+                      <span className="text-sm text-muted-foreground">{p.metric[1]}</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </article>
           ))}
