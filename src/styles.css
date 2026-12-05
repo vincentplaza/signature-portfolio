@@ -157,15 +157,156 @@
 .hero-frame {
   box-shadow: 0 30px 100px -30px color-mix(in oklch, var(--primary) 35%, transparent);
 }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-sans); }
 
-body { transition: background-color .4s, color .4s; }
-.reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal.in { opacity: 1; transform: none; }
-.press { position: relative; overflow: hidden; transition: transform .15s ease, box-shadow .3s, border-color .3s, opacity .2s; }
-.press:hover { transform: translateY(-3px); box-shadow: 0 12px 30px -12px color-mix(in oklch, var(--primary) 45%, transparent); }
-.press:active { transform: scale(.96); }
-.ripple { position: absolute; border-radius: 9999px; pointer-events: none; background: color-mix(in oklch, var(--primary) 35%, transparent); transform: scale(0); animation: ripple .6s ease-out forwards; }
-@keyframes ripple { to { transform: scale(4); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+}
+
+body {
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .4s, color .4s;
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary) 35%, transparent);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.site-shell {
+  background-image: radial-gradient(ellipse at 50% -20%, color-mix(in oklch, var(--primary) 5%, transparent), transparent 42%);
+}
+
+.nav-link {
+  position: relative;
+  padding-block: 10px;
+  transition: color .25s ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.service-row {
+  transition: padding-left .35s ease, background-color .35s ease;
+}
+
+.service-row:hover {
+  padding-left: 12px;
+  background: linear-gradient(90deg, color-mix(in oklch, var(--primary) 5%, transparent), transparent 70%);
+}
+
+.metric-grid {
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--primary) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--primary) 9%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.project-image img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), border-color .3s ease;
+}
+
+.group:hover .project-image img {
+  transform: scale(1.025);
+  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+}
+
+.contact-panel {
+  background-image: radial-gradient(ellipse at 12% 20%, color-mix(in oklch, var(--primary) 12%, transparent), transparent 48%);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+.press {
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .3s, border-color .3s, opacity .2s, background-color .3s, color .3s;
+}
+
+.press:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -12px color-mix(in oklch, var(--primary) 45%, transparent);
+}
+
+.press:active {
+  transform: scale(.97);
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: color-mix(in oklch, var(--primary) 30%, transparent);
+  transform: scale(0);
+  animation: ripple .6s ease-out forwards;
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .press:hover,
+  .press:active,
+  .service-row:hover,
+  .group:hover .project-image img {
+    transform: none;
+  }
+
+  .ripple {
+    display: none;
+  }
+}
