@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import headshot from "@/assets/vincent-headshot.png.asset.json";
+import headshot from "@/assets/vincent-headshot-cutout-v2.png.asset.json";
 import makeLeadQualification from "@/assets/make-lead-qualification-workflow.png.asset.json";
 import zapierEnrichment from "@/assets/zapier-lead-enrichment-workflow.png.asset.json";
 import zapierAsana from "@/assets/zapier-asana-crm-workflow.png.asset.json";
@@ -9,12 +9,19 @@ import n8nGemini from "@/assets/n8n-gemini-lead-qualification.png.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Vincent Plaza — Workflow Automation Specialist" },
+      { title: "Vincent Plaza — Workflow and AI Automation Specialist" },
       {
         name: "description",
         content:
           "Zapier, Make.com and n8n workflows, API integrations and AI automations that save businesses hundreds of manual hours.",
       },
+      { property: "og:title", content: "Vincent Plaza — Workflow and AI Automation Specialist" },
+      {
+        property: "og:description",
+        content: "Zapier, Make.com and n8n workflows, API integrations and AI automations that save businesses hundreds of manual hours.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -131,10 +138,10 @@ const CERTS = ["Zapier Certified Specialist", "Make Advanced Scenario Builder", 
 
 function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold tracking-tight">
-      <span className="grid size-8 place-items-center rounded-md bg-primary font-mono text-sm text-primary-foreground">VP</span>
+    <a href="#top" className="press flex items-center gap-3 rounded-full font-display text-2xl tracking-tight">
+      <span className="grid size-9 place-items-center rounded-full border border-primary/40 bg-primary/10 font-mono text-xs font-semibold text-primary">VP</span>
       <span>
-        Vincent<span className="text-primary">.</span>Plaza
+        Vincent<span className="italic text-primary">.</span>Plaza
       </span>
     </a>
   );
@@ -143,8 +150,8 @@ function Logo() {
 function SectionHead({ tag, title }: { tag: string; title: ReactNode }) {
   return (
     <div className="reveal mb-12">
-      <p className="font-mono text-sm text-primary">// {tag}</p>
-      <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight md:text-5xl">{title}</h2>
+      <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary">// {tag}</p>
+      <h2 className="mt-4 max-w-2xl font-display text-5xl font-normal leading-[1.05] tracking-tight md:text-6xl">{title}</h2>
     </div>
   );
 }
@@ -164,7 +171,7 @@ function ThemeToggle() {
     localStorage.setItem("theme", d ? "dark" : "light");
   };
   return (
-    <button onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="press grid size-9 place-items-center rounded-md border border-border text-lg">
+    <button onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} className="press grid size-10 place-items-center rounded-full border border-border/70 bg-background/30 text-lg">
       <span key={String(dark)} className="animate-in spin-in-90 fade-in duration-300">{dark ? "☀" : "☾"}</span>
     </button>
   );
@@ -206,69 +213,73 @@ function Index() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <div className="fixed inset-x-0 top-0 z-[60] h-1 origin-left bg-primary" style={{ transform: `scaleX(${progress})` }} />
-      <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Logo />
-          <nav className="hidden gap-7 text-sm text-muted-foreground md:flex">
-            {NAV.map(([l, h]) => (
-              <a key={h} href={h} className="transition-colors hover:text-foreground">{l}</a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <a href="#contact" className="press rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90">
-            Hire me
-          </a>
-          </div>
-        </div>
-      </header>
+      <div className="p-3 sm:p-5">
+        <div className="hero-frame relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] border border-border/70 bg-hero">
+          <div className="hero-ambient pointer-events-none absolute inset-0" aria-hidden />
+          <header className="relative z-50">
+            <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5 sm:px-10">
+              <Logo />
+              <nav className="hidden gap-6 rounded-full border border-border/60 bg-background/30 px-6 py-2.5 text-xs text-muted-foreground md:flex">
+                {NAV.map(([l, h]) => (
+                  <a key={h} href={h} className="transition-colors hover:text-primary">{l}</a>
+                ))}
+              </nav>
+              <div className="flex items-center gap-2">
+                <ThemeToggle />
+                <a href="#contact" className="press rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground transition hover:opacity-90">
+                  Hire me
+                </a>
+              </div>
+            </div>
+          </header>
 
-      <section className="relative overflow-hidden">
-        <div className="grid-bg absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-        <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-24 md:pt-32">
-          <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-muted-foreground">
-                <span className="size-2 rounded-full bg-primary" /> Available for new projects · Butuan City, PH
-              </p>
-              <h1 className="mt-8 max-w-4xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
-                I build systems that do the <span className="text-primary">busywork</span> for you.
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-                Certified Workflow and AI Automation Specialist. I design scalable Zapier, Make.com and n8n workflows, API
-                integrations and AI automations that cut manual overhead and help businesses grow.
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <a href="#work" className="press rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:opacity-90">See my work</a>
-                <a href="#contact" className="press rounded-md border border-border px-6 py-3 font-semibold transition hover:bg-accent">Get in touch</a>
+          <section className="relative">
+            <div className="grid-bg absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+            <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+              <div className="grid min-h-[640px] items-center gap-8 pb-12 pt-12 lg:grid-cols-[1.05fr_0.95fr] lg:pb-0 lg:pt-0">
+                <div className="reveal relative z-20 py-8 lg:py-20">
+                  <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                    <span className="size-1.5 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" /> Available for new projects · Butuan City, PH
+                  </p>
+                  <h1 className="mt-8 max-w-3xl font-display text-6xl font-normal leading-[0.94] tracking-tight sm:text-7xl xl:text-[6.6rem]">
+                    I build systems that do the <span className="italic text-primary">busywork</span> for you.
+                  </h1>
+                  <p className="mt-7 max-w-xl text-base leading-8 text-muted-foreground">
+                    Certified Workflow and AI Automation Specialist. I design scalable Zapier, Make.com and n8n workflows, API
+                    integrations and AI automations that cut manual overhead and help businesses grow.
+                  </p>
+                  <div className="mt-9 flex flex-wrap gap-3">
+                    <a href="#work" className="press rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground transition hover:opacity-90">See my work</a>
+                    <a href="#contact" className="press rounded-full border border-border/80 bg-background/20 px-7 py-3.5 text-sm font-semibold transition hover:border-primary/60 hover:bg-accent">Get in touch</a>
+                  </div>
+                </div>
+                <div className="reveal relative flex min-h-[430px] items-end justify-center self-end lg:min-h-[640px]">
+                  <div className="portrait-halo absolute inset-x-0 bottom-0 top-8" aria-hidden />
+                  <div className="absolute bottom-0 h-[78%] w-[82%] rounded-t-full border border-primary/15 bg-primary/5" aria-hidden />
+                  <img src={headshot.url} alt="Vincent Plaza, Workflow and AI Automation Specialist" className="relative z-10 max-h-[600px] w-full object-contain object-bottom drop-shadow-2xl" />
+                  <div className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border/70 bg-background/75 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground shadow-lg backdrop-blur-md">
+                    Workflow &amp; AI Automation
+                  </div>
+                </div>
+              </div>
+              <div className="reveal relative z-20 grid grid-cols-2 border-t border-border/60 md:grid-cols-4">
+                {STATS.map(([v, l], index) => (
+                  <div key={l} className={`px-4 py-7 sm:px-7 ${index % 2 !== 0 ? "border-l border-border/60" : ""} ${index > 1 ? "border-t border-border/60 md:border-t-0" : ""} ${index === 2 ? "md:border-l" : ""}`}>
+                    <div className="font-display text-5xl text-primary">{v}</div>
+                    <div className="mt-1 text-xs text-muted-foreground">{l}</div>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="reveal relative mx-auto w-full max-w-sm lg:max-w-none">
-              <div className="absolute -inset-4 rounded-[2rem] bg-primary/20 blur-3xl" aria-hidden />
-              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
-                <img src={headshot.url} alt="Vincent Plaza, Workflow and AI Automation Specialist" className="w-full object-cover" />
-              </div>
-              <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-card px-4 py-2 font-mono text-xs text-muted-foreground shadow-lg">
-                Workflow &amp; AI Automation
-              </div>
-            </div>
-          </div>
-          <div className="reveal mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
-            {STATS.map(([v, l]) => (
-              <div key={l} className="bg-card p-6">
-                <div className="font-display text-4xl font-bold text-primary">{v}</div>
-                <div className="mt-1 text-sm text-muted-foreground">{l}</div>
-              </div>
-            ))}
-          </div>
+          </section>
         </div>
-      </section>
+      </div>
 
       <section id="services" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
         <SectionHead tag="services" title="What I can automate for you" />
         <div className="reveal grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((s) => (
-            <div key={s.n} className="press group rounded-xl border border-border bg-card p-7 transition hover:border-primary/60">
+            <div key={s.n} className="press group rounded-2xl border border-border/80 bg-card/70 p-7 transition hover:border-primary/60">
               <span className="font-mono text-sm text-signal">{s.n}</span>
               <h3 className="mt-4 font-display text-xl font-semibold">{s.t}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.d}</p>
@@ -390,7 +401,7 @@ function Index() {
       </section>
 
       <section id="contact" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
-        <div className="reveal rounded-2xl border border-primary/40 bg-card p-10 md:p-14">
+        <div className="hero-frame reveal rounded-[2rem] border border-primary/30 bg-hero p-10 md:p-14">
           <p className="font-mono text-sm text-primary">// contact</p>
           <h2 className="mt-3 max-w-2xl font-display text-4xl font-bold tracking-tight md:text-5xl">
             Let's automate your next bottleneck.
@@ -418,7 +429,7 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row">
           <Logo />
-          <p>© {new Date().getFullYear()} Vincent Plaza · Workflow Automation Specialist</p>
+          <p>© {new Date().getFullYear()} Vincent Plaza · Workflow and AI Automation Specialist</p>
         </div>
       </footer>
     </div>
