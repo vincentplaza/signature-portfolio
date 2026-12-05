@@ -11,7 +11,7 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
 import headshot from "@/assets/vincent-headshot-cutout-v2.png.asset.json";
 import makeLeadQualification from "@/assets/make-lead-qualification-workflow.png.asset.json";
 import zapierEnrichment from "@/assets/zapier-lead-enrichment-workflow.png.asset.json";
@@ -215,7 +215,7 @@ const CERTS = [
 
 const CONTACTS = [
   ["Phone", "+63 905 497 6267", "tel:+639054976267"],
-  ["LinkedIn", "/in/vincentplaza", "https://www.linkedin.com/in/vincentplaza"],
+  ["LinkedIn", "linkedin.com/in/vincentplaza", "https://www.linkedin.com/in/vincentplaza"],
   ["Upwork", "View profile", "https://www.upwork.com/freelancers/~015d5cc815596d114d"],
   ["OnlineJobs.ph", "View profile", "https://www.onlinejobs.ph/jobseekers/info/5077439"],
 ] as const;
@@ -739,12 +739,26 @@ function Index() {
                 <div className="border-t border-border">
                   {CONTACTS.map(([label, value, href]) => {
                     const external = href.startsWith("http");
+                    const openExternal = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+                      event.preventDefault();
+                      const opened = window.open(href, "_blank");
+                      if (opened) {
+                        opened.opener = null;
+                        return;
+                      }
+                      try {
+                        window.top!.location.href = href;
+                      } catch {
+                        window.location.href = href;
+                      }
+                    };
                     return (
                       <a
                         key={label}
                         href={href}
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
+                        onClick={external ? openExternal : undefined}
                         className="press group flex min-h-[76px] items-center justify-between gap-4 border-b border-border px-2 py-4 transition-colors hover:bg-accent/40"
                       >
                         <span className="min-w-0">
