@@ -534,13 +534,16 @@ function Index() {
                   <div className="portrait-halo absolute inset-x-0 bottom-0 top-8" aria-hidden="true" />
                   <div className="absolute bottom-0 h-[78%] w-[82%] rounded-t-full border border-primary/20 bg-primary/5" aria-hidden="true" />
                   <div className="absolute bottom-[8%] left-[4%] hidden h-px w-20 bg-primary/40 xl:block" aria-hidden="true" />
-                  <div
-                    role="img"
-                    aria-label="Vincent Plaza monogram portrait placeholder; upload a headshot to replace this."
-                    className="relative z-10 flex aspect-square max-h-[520px] w-[82%] items-center justify-center rounded-t-full border border-primary/30 bg-gradient-to-b from-primary/20 via-primary/5 to-background/20 shadow-2xl"
-                  >
-                    <span className="font-display text-[clamp(7rem,18vw,14rem)] leading-none tracking-[-0.08em] text-primary/80">VP</span>
-                  </div>
+                  <img
+                    src="/images/vincent-headshot.webp"
+                    alt="Vincent Plaza, Workflow and AI Automation Specialist"
+                    width="1254"
+                    height="1254"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="relative z-10 max-h-[620px] w-full object-contain object-bottom drop-shadow-2xl"
+                  />
                   <div className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border/70 bg-background/85 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground shadow-lg backdrop-blur-md">
                     Workflow &amp; AI Automation
                   </div>
