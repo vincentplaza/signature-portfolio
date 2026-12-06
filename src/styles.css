@@ -299,145 +299,74 @@ body {
   }
 }
 
-.tool-orbit {
-  --orbit-radius: clamp(5.75rem, 28vw, 7.5rem);
-  position: relative;
+.tool-marquee {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 2rem;
   overflow: hidden;
-  width: min(100%, 21rem);
-  aspect-ratio: 1;
-  margin: 2.5rem auto 0;
 }
 
-.tool-orbit::before,
-.tool-orbit::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 9999px;
-  content: "";
-  pointer-events: none;
-  transform: translate(-50%, -50%);
+.tool-marquee-row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, black 9%, black 91%, transparent);
 }
 
-.tool-orbit::before {
-  width: calc(var(--orbit-radius) * 2);
-  height: calc(var(--orbit-radius) * 2);
-  border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
-  box-shadow: inset 0 0 44px color-mix(in oklch, var(--primary) 6%, transparent);
-}
-
-.tool-orbit::after {
-  width: 46%;
-  height: 46%;
-  border: 1px dashed color-mix(in oklch, var(--border) 80%, transparent);
-}
-
-.tool-orbit-spin {
-  position: absolute;
-  inset: 0;
-  animation: tools-orbit 38s linear infinite;
+.tool-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tools-marquee var(--marquee-duration) linear infinite;
   will-change: transform;
 }
 
-.tool-orbit-position {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: rotate(var(--tool-angle)) translateY(calc(-1 * var(--orbit-radius)));
+.tool-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.625rem;
+  padding-right: 0.625rem;
 }
 
-.tool-orbit-counter {
-  transform: rotate(calc(-1 * var(--tool-angle))) translate(-50%, -50%);
-  animation: tools-orbit-counter 38s linear infinite;
-  will-change: transform;
-}
-
-.tool-orbit:hover .tool-orbit-spin,
-.tool-orbit:hover .tool-orbit-counter {
+.tool-marquee:hover .tool-marquee-track {
   animation-play-state: paused;
 }
 
-.tool-logo {
-  display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
-  place-items: center;
+.tool-pill {
+  display: flex;
+  min-height: 3rem;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.375rem;
   border: 1px solid color-mix(in oklch, var(--border) 85%, transparent);
-  border-radius: 1rem;
-  box-shadow: 0 10px 26px -14px color-mix(in oklch, var(--foreground) 38%, transparent);
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--card) 72%, transparent);
+  box-shadow: 0 10px 26px -18px color-mix(in oklch, var(--foreground) 38%, transparent);
+  color: var(--foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.tool-logo img {
-  width: 1.75rem;
-  height: 1.75rem;
+.tool-pill-logo {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid color-mix(in oklch, var(--border) 70%, transparent);
+  border-radius: 9999px;
+}
+
+.tool-pill-logo img {
+  width: 1.375rem;
+  height: 1.375rem;
   object-fit: contain;
 }
 
-.tool-orbit-position:hover .tool-logo {
-  border-color: var(--primary);
-  transform: scale(1.1);
-}
-
-.tool-orbit-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  display: flex;
-  width: 6.25rem;
-  height: 6.25rem;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border: 1px solid color-mix(in oklch, var(--primary) 24%, transparent);
-  border-radius: 9999px;
-  background: color-mix(in oklch, var(--background) 88%, transparent);
-  box-shadow: 0 14px 44px -24px color-mix(in oklch, var(--primary) 55%, transparent);
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.625rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  transform: translate(-50%, -50%);
-}
-
-@keyframes tools-orbit {
+@keyframes tools-marquee {
   to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes tools-orbit-counter {
-  from {
-    transform: rotate(calc(-1 * var(--tool-angle))) translate(-50%, -50%);
-  }
-
-  to {
-    transform: rotate(calc(-1 * var(--tool-angle) - 360deg)) translate(-50%, -50%);
-  }
-}
-
-@media (max-width: 380px) {
-  .tool-orbit {
-    --orbit-radius: 5.75rem;
-  }
-
-  .tool-logo {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.875rem;
-  }
-
-  .tool-logo img {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  .tool-orbit-center {
-    width: 5.5rem;
-    height: 5.5rem;
+    transform: translateX(-50%);
   }
 }
 
@@ -471,8 +400,25 @@ body {
     display: none;
   }
 
-  .tool-orbit-spin,
-  .tool-orbit-counter {
+  .tool-marquee-track {
+    width: 100%;
     animation: none;
+    transform: none;
+  }
+
+  .tool-marquee-row {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .tool-marquee-group {
+    width: 100%;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+
+  .tool-marquee-duplicate {
+    display: none;
   }
 }

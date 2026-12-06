@@ -11,7 +11,6 @@ import {
   Moon,
   Sun,
   Webhook,
-  Workflow,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -602,33 +601,35 @@ function Index() {
             <aside className="reveal self-start border-l-2 border-primary/40 pl-6 lg:sticky lg:top-24" style={{ transitionDelay: "100ms" }}>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">Toolbox</p>
               <p className="mt-4 font-display text-3xl leading-tight">The right tool for every handoff.</p>
-              <div className="tool-orbit" aria-hidden="true">
-                <div className="tool-orbit-center">
-                  <Workflow className="size-5 text-primary" />
-                  <span>{TOOLS.length} tools</span>
-                </div>
-                <div className="tool-orbit-spin">
-                  {TOOLS.map((tool, index) => {
-                    const Icon = tool.Icon;
-                    return (
-                      <div
-                        key={tool.name}
-                        className="tool-orbit-position"
-                        style={{ "--tool-angle": `${index * (360 / TOOLS.length)}deg` } as CSSProperties}
-                      >
-                        <div className="tool-orbit-counter">
-                          <div className="tool-logo bg-tool-logo-surface" title={tool.name}>
-                            {tool.logo ? (
-                              <img src={tool.logo} alt="" width="28" height="28" loading="lazy" decoding="async" />
-                            ) : Icon ? (
-                              <Icon className="size-6 text-primary" />
-                            ) : null}
-                          </div>
+              <div className="tool-marquee" aria-hidden="true">
+                {[TOOLS.slice(0, 6), TOOLS.slice(6)].map((row, rowIndex) => (
+                  <div className="tool-marquee-row" key={rowIndex}>
+                    <div
+                      className="tool-marquee-track"
+                      style={{ "--marquee-duration": `${rowIndex === 0 ? 20 : 26}s` } as CSSProperties}
+                    >
+                      {[0, 1].map((copy) => (
+                        <div className={`tool-marquee-group${copy === 1 ? " tool-marquee-duplicate" : ""}`} key={copy}>
+                          {row.map((tool) => {
+                            const Icon = tool.Icon;
+                            return (
+                              <div className="tool-pill" key={tool.name} title={tool.name}>
+                                <span className="tool-pill-logo bg-tool-logo-surface">
+                                  {tool.logo ? (
+                                    <img src={tool.logo} alt="" width="22" height="22" loading="eager" decoding="async" />
+                                  ) : Icon ? (
+                                    <Icon className="size-5 text-primary" />
+                                  ) : null}
+                                </span>
+                                <span>{tool.name}</span>
+                              </div>
+                            );
+                          })}
                         </div>
-                      </div>
-                    );
-                  })}
-                </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
               <ul className="sr-only" aria-label="Tools and technologies">
                 {TOOLS.map((tool) => (
