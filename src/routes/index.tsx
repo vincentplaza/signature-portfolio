@@ -12,30 +12,20 @@ import {
   Sun,
   Webhook,
   X,
+  Zap,
+  GitBranch,
+  MailCheck,
+  LayoutGrid,
+  Table,
   type LucideIcon,
 } from "lucide-react";
 import {
   useEffect,
   useState,
   type CSSProperties,
-  type MouseEvent as ReactMouseEvent,
-  type ReactNode,
+   type ReactNode,
 } from "react";
-import headshot from "@/assets/vincent-headshot-cutout-v2.png.asset.json";
-import makeLeadQualification from "@/assets/make-lead-qualification-workflow.png.asset.json";
-import zapierEnrichment from "@/assets/zapier-lead-enrichment-workflow.png.asset.json";
-import zapierAsana from "@/assets/zapier-asana-crm-workflow.png.asset.json";
-import n8nGemini from "@/assets/n8n-gemini-lead-qualification.png.asset.json";
-import zapierLogo from "@/assets/tool-zapier.svg.asset.json";
-import makeLogo from "@/assets/tool-make.svg.asset.json";
-import n8nLogo from "@/assets/tool-n8n.svg.asset.json";
-import powerAutomateLogo from "@/assets/tool-power-automate.svg.asset.json";
-import openaiLogo from "@/assets/tool-openai.png.asset.json";
-import hubspotLogo from "@/assets/tool-hubspot.svg.asset.json";
-import highlevelLogo from "@/assets/tool-highlevel.png.asset.json";
-import airtableLogo from "@/assets/tool-airtable.svg.asset.json";
-import notionLogo from "@/assets/tool-notion.svg.asset.json";
-import googleSheetsLogo from "@/assets/tool-google-sheets.svg.asset.json";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -154,7 +144,7 @@ const PROJECTS: Project[] = [
       "Routes leads to automated email, human review, or an alternative contact",
       "Retries failed updates so no record is silently dropped",
     ],
-    img: makeLeadQualification.url,
+    img: "/images/AI Lead Capture, Qualificatio & Follow-Up.png",
   },
   {
     t: "Automated Lead Enrichment & Priority Routing",
@@ -165,7 +155,7 @@ const PROJECTS: Project[] = [
       "Splits into high and low priority paths with different actions",
       "Drafts and sends brand-consistent client emails automatically",
     ],
-    img: zapierEnrichment.url,
+    img: "/images/Zapier project 3 - Automated Leads Enrichment.png",
   },
   {
     t: "Asana CRM Lead Engagement Workflow",
@@ -176,7 +166,7 @@ const PROJECTS: Project[] = [
       "Timed follow-up emails with filters so prospects are never chased too often",
       "Client folders and documents generated without manual setup",
     ],
-    img: zapierAsana.url,
+    img: "/images/Zaoier project 2 - Asana CRM Lead Engagement Workflow in Zapier.png",
   },
   {
     t: "AI Lead Qualification with Gemini",
@@ -187,7 +177,7 @@ const PROJECTS: Project[] = [
       "High, medium and low priority leads each get their own email and owner alert",
       "The agent's reasoning is saved back to the sheet for review",
     ],
-    img: n8nGemini.url,
+    // No matching n8n/Gemini image has been added to public/images yet.
   },
 ];
 
@@ -216,16 +206,16 @@ type Tool = {
 };
 
 const TOOLS: Tool[] = [
-  { name: "Zapier", logo: zapierLogo.url },
-  { name: "Make.com", logo: makeLogo.url },
-  { name: "n8n", logo: n8nLogo.url },
-  { name: "Power Automate", logo: powerAutomateLogo.url },
-  { name: "OpenAI", logo: openaiLogo.url },
-  { name: "HubSpot", logo: hubspotLogo.url },
-  { name: "HighLevel", logo: highlevelLogo.url },
-  { name: "Airtable", logo: airtableLogo.url },
-  { name: "Notion", logo: notionLogo.url },
-  { name: "Google Sheets", logo: googleSheetsLogo.url },
+  { name: "Zapier", Icon: Zap },
+  { name: "Make.com", Icon: Webhook },
+  { name: "n8n", Icon: GitBranch },
+  { name: "Power Automate", Icon: ArrowRight },
+  { name: "OpenAI", Icon: Braces },
+  { name: "HubSpot", Icon: MailCheck },
+  { name: "HighLevel", Icon: ExternalLink },
+  { name: "Airtable", Icon: LayoutGrid },
+  { name: "Notion", Icon: Menu },
+  { name: "Google Sheets", Icon: Table },
   { name: "Webhooks", Icon: Webhook },
   { name: "REST APIs", Icon: Braces },
 ];
@@ -544,16 +534,13 @@ function Index() {
                   <div className="portrait-halo absolute inset-x-0 bottom-0 top-8" aria-hidden="true" />
                   <div className="absolute bottom-0 h-[78%] w-[82%] rounded-t-full border border-primary/20 bg-primary/5" aria-hidden="true" />
                   <div className="absolute bottom-[8%] left-[4%] hidden h-px w-20 bg-primary/40 xl:block" aria-hidden="true" />
-                  <img
-                    src={headshot.url}
-                    alt="Vincent Plaza, Workflow and AI Automation Specialist"
-                    width="1254"
-                    height="1254"
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="relative z-10 max-h-[620px] w-full object-contain object-bottom drop-shadow-2xl"
-                  />
+                  <div
+                    role="img"
+                    aria-label="Vincent Plaza monogram portrait placeholder; upload a headshot to replace this."
+                    className="relative z-10 flex aspect-square max-h-[520px] w-[82%] items-center justify-center rounded-t-full border border-primary/30 bg-gradient-to-b from-primary/20 via-primary/5 to-background/20 shadow-2xl"
+                  >
+                    <span className="font-display text-[clamp(7rem,18vw,14rem)] leading-none tracking-[-0.08em] text-primary/80">VP</span>
+                  </div>
                   <div className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-border/70 bg-background/85 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground shadow-lg backdrop-blur-md">
                     Workflow &amp; AI Automation
                   </div>
@@ -808,27 +795,13 @@ function Index() {
                 <div className="border-t border-border">
                   {CONTACTS.map(([label, value, href]) => {
                     const external = href.startsWith("http");
-                    const openExternal = (event: ReactMouseEvent<HTMLAnchorElement>) => {
-                      event.preventDefault();
-                      const opened = window.open(href, "_blank");
-                      if (opened) {
-                        opened.opener = null;
-                        return;
-                      }
-                      try {
-                        window.top!.location.href = href;
-                      } catch {
-                        window.location.href = href;
-                      }
-                    };
-                    return (
+                     return (
                       <a
                         key={label}
                         href={href}
                         target={external ? "_blank" : undefined}
                         rel={external ? "noopener noreferrer" : undefined}
-                        onClick={external ? openExternal : undefined}
-                        className="press group flex min-h-[76px] items-center justify-between gap-4 border-b border-border px-2 py-4 transition-colors hover:bg-accent/40"
+                         className="press group flex min-h-[76px] items-center justify-between gap-4 border-b border-border px-2 py-4 transition-colors hover:bg-accent/40"
                       >
                         <span className="min-w-0">
                           <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">{label}</span>
