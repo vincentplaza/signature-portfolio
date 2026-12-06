@@ -50,7 +50,6 @@ export const Route = createFileRoute("/")({
 const NAV = [
   ["Home", "#top"],
   ["Services", "#services"],
-  ["About", "#about"],
   ["Experience", "#experience"],
   ["Projects", "#work"],
   ["Testimonials", "#testimonials"],
@@ -312,7 +311,10 @@ function Navigation() {
         }`}
       >
         <Logo />
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-5 rounded-full border border-border/80 bg-background/45 px-5 py-1 shadow-sm backdrop-blur-md lg:flex xl:gap-6 xl:px-6"
+        >
           {NAV.map(([label, href]) => (
             <a key={href} href={href} className="nav-link text-xs font-medium text-muted-foreground hover:text-foreground">
               {label}
