@@ -605,7 +605,7 @@ function Index() {
                 {[TOOLS.slice(0, 6), TOOLS.slice(6)].map((row, rowIndex) => (
                   <div className="tool-marquee-row" key={rowIndex}>
                     <div
-                      className="tool-marquee-track"
+                      className={`tool-marquee-track${rowIndex === 1 ? " tool-marquee-track-reverse" : ""}`}
                       style={{ "--marquee-duration": `${rowIndex === 0 ? 20 : 26}s` } as CSSProperties}
                     >
                       {[0, 1].map((copy) => (

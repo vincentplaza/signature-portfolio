@@ -320,6 +320,10 @@ body {
   will-change: transform;
 }
 
+.tool-marquee-track-reverse {
+  animation-name: tools-marquee-reverse;
+}
+
 .tool-marquee-group {
   display: flex;
   flex-shrink: 0;
@@ -367,6 +371,15 @@ body {
 @keyframes tools-marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes tools-marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
   }
 }
 
