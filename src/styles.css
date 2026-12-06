@@ -160,7 +160,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 24px;
+  scroll-padding-top: 56px;
 }
 
 body {
@@ -178,6 +178,22 @@ body {
 :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 4px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+
+.site-header[data-scrolled="true"] {
+  background-color: color-mix(in oklch, var(--background) 84%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: color-mix(in oklch, var(--border) 85%, transparent);
+  box-shadow: 0 16px 36px -30px color-mix(in oklch, var(--primary) 60%, transparent);
 }
 
 .site-shell {

@@ -48,10 +48,11 @@ export const Route = createFileRoute("/")({
 });
 
 const NAV = [
+  ["Home", "#top"],
   ["Services", "#services"],
   ["About", "#about"],
   ["Experience", "#experience"],
-  ["Work", "#work"],
+  ["Projects", "#work"],
   ["Testimonials", "#testimonials"],
   ["Contact", "#contact"],
 ] as const;
@@ -285,6 +286,14 @@ function ThemeToggle() {
 
 function Navigation() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -296,8 +305,12 @@ function Navigation() {
   }, [open]);
 
   return (
-    <header className="relative z-50">
-      <div className="relative mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 py-5 sm:px-10">
+    <header className="site-header" data-scrolled={scrolled || open}>
+      <div
+        className={`relative mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-5 transition-[padding] duration-300 sm:px-10 ${
+          scrolled || open ? "py-3" : "py-5"
+        }`}
+      >
         <Logo />
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
           {NAV.map(([label, href]) => (
@@ -458,10 +471,11 @@ function Index() {
         aria-hidden="true"
       />
 
+      <Navigation />
+
       <div className="p-3 sm:p-5">
         <div className="hero-frame relative mx-auto max-w-[1440px] overflow-hidden rounded-[2rem] border border-border/70 bg-hero">
           <div className="hero-ambient pointer-events-none absolute inset-0" aria-hidden="true" />
-          <Navigation />
 
           <section aria-labelledby="hero-title" className="relative">
             <div className="grid-bg absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true" />
