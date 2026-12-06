@@ -3,20 +3,40 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
+  Braces,
   Check,
   ExternalLink,
   Mail,
   Menu,
   Moon,
   Sun,
+  Webhook,
+  Workflow,
   X,
+  type LucideIcon,
 } from "lucide-react";
-import { useEffect, useState, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from "react";
 import headshot from "@/assets/vincent-headshot-cutout-v2.png.asset.json";
 import makeLeadQualification from "@/assets/make-lead-qualification-workflow.png.asset.json";
 import zapierEnrichment from "@/assets/zapier-lead-enrichment-workflow.png.asset.json";
 import zapierAsana from "@/assets/zapier-asana-crm-workflow.png.asset.json";
 import n8nGemini from "@/assets/n8n-gemini-lead-qualification.png.asset.json";
+import zapierLogo from "@/assets/tool-zapier.svg.asset.json";
+import makeLogo from "@/assets/tool-make.svg.asset.json";
+import n8nLogo from "@/assets/tool-n8n.svg.asset.json";
+import powerAutomateLogo from "@/assets/tool-power-automate.svg.asset.json";
+import openaiLogo from "@/assets/tool-openai.png.asset.json";
+import hubspotLogo from "@/assets/tool-hubspot.svg.asset.json";
+import highlevelLogo from "@/assets/tool-highlevel.png.asset.json";
+import airtableLogo from "@/assets/tool-airtable.svg.asset.json";
+import notionLogo from "@/assets/tool-notion.svg.asset.json";
+import googleSheetsLogo from "@/assets/tool-google-sheets.svg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -190,19 +210,25 @@ const TESTIMONIALS = [
   },
 ];
 
-const TOOLS = [
-  "Zapier",
-  "Make.com",
-  "n8n",
-  "Power Automate",
-  "OpenAI",
-  "HubSpot",
-  "HighLevel",
-  "Airtable",
-  "Notion",
-  "Google Sheets",
-  "Webhooks",
-  "REST APIs",
+type Tool = {
+  name: string;
+  logo?: string;
+  Icon?: LucideIcon;
+};
+
+const TOOLS: Tool[] = [
+  { name: "Zapier", logo: zapierLogo.url },
+  { name: "Make.com", logo: makeLogo.url },
+  { name: "n8n", logo: n8nLogo.url },
+  { name: "Power Automate", logo: powerAutomateLogo.url },
+  { name: "OpenAI", logo: openaiLogo.url },
+  { name: "HubSpot", logo: hubspotLogo.url },
+  { name: "HighLevel", logo: highlevelLogo.url },
+  { name: "Airtable", logo: airtableLogo.url },
+  { name: "Notion", logo: notionLogo.url },
+  { name: "Google Sheets", logo: googleSheetsLogo.url },
+  { name: "Webhooks", Icon: Webhook },
+  { name: "REST APIs", Icon: Braces },
 ];
 
 const CERTS = [
@@ -573,16 +599,42 @@ function Index() {
                 </article>
               ))}
             </div>
-            <aside className="reveal self-start border-l-2 border-primary/40 pl-6 lg:sticky lg:top-8" style={{ transitionDelay: "100ms" }}>
+            <aside className="reveal self-start border-l-2 border-primary/40 pl-6 lg:sticky lg:top-24" style={{ transitionDelay: "100ms" }}>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">Toolbox</p>
               <p className="mt-4 font-display text-3xl leading-tight">The right tool for every handoff.</p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {TOOLS.map((tool) => (
-                  <span key={tool} className="rounded-full bg-secondary px-3 py-1.5 font-mono text-[10px] text-secondary-foreground">
-                    {tool}
-                  </span>
-                ))}
+              <div className="tool-orbit" aria-hidden="true">
+                <div className="tool-orbit-center">
+                  <Workflow className="size-5 text-primary" />
+                  <span>{TOOLS.length} tools</span>
+                </div>
+                <div className="tool-orbit-spin">
+                  {TOOLS.map((tool, index) => {
+                    const Icon = tool.Icon;
+                    return (
+                      <div
+                        key={tool.name}
+                        className="tool-orbit-position"
+                        style={{ "--tool-angle": `${index * (360 / TOOLS.length)}deg` } as CSSProperties}
+                      >
+                        <div className="tool-orbit-counter">
+                          <div className="tool-logo bg-tool-logo-surface" title={tool.name}>
+                            {tool.logo ? (
+                              <img src={tool.logo} alt="" width="28" height="28" loading="lazy" decoding="async" />
+                            ) : Icon ? (
+                              <Icon className="size-6 text-primary" />
+                            ) : null}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
+              <ul className="sr-only" aria-label="Tools and technologies">
+                {TOOLS.map((tool) => (
+                  <li key={tool.name}>{tool.name}</li>
+                ))}
+              </ul>
             </aside>
           </div>
         </section>

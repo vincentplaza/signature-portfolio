@@ -35,6 +35,7 @@
   --font-mono: "JetBrains Mono", monospace;
   --color-signal: var(--signal);
   --color-hero: var(--hero);
+  --color-tool-logo-surface: var(--tool-logo-surface);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -95,6 +96,7 @@
   --accent-foreground: oklch(0.23 0.025 45);
   --signal: oklch(0.56 0.13 45);
   --hero: oklch(0.935 0.025 70);
+  --tool-logo-surface: oklch(0.99 0 0);
   --destructive: oklch(0.58 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.84 0.03 65);
@@ -120,6 +122,7 @@
   --accent-foreground: oklch(0.94 0.015 80);
   --signal: oklch(0.75 0.12 55);
   --hero: oklch(0.105 0.012 45);
+  --tool-logo-surface: oklch(0.99 0 0);
   --destructive: oklch(0.68 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.28 0.025 45);
@@ -296,6 +299,148 @@ body {
   }
 }
 
+.tool-orbit {
+  --orbit-radius: clamp(5.75rem, 28vw, 7.5rem);
+  position: relative;
+  overflow: hidden;
+  width: min(100%, 21rem);
+  aspect-ratio: 1;
+  margin: 2.5rem auto 0;
+}
+
+.tool-orbit::before,
+.tool-orbit::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.tool-orbit::before {
+  width: calc(var(--orbit-radius) * 2);
+  height: calc(var(--orbit-radius) * 2);
+  border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
+  box-shadow: inset 0 0 44px color-mix(in oklch, var(--primary) 6%, transparent);
+}
+
+.tool-orbit::after {
+  width: 46%;
+  height: 46%;
+  border: 1px dashed color-mix(in oklch, var(--border) 80%, transparent);
+}
+
+.tool-orbit-spin {
+  position: absolute;
+  inset: 0;
+  animation: tools-orbit 38s linear infinite;
+  will-change: transform;
+}
+
+.tool-orbit-position {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: rotate(var(--tool-angle)) translateY(calc(-1 * var(--orbit-radius)));
+}
+
+.tool-orbit-counter {
+  transform: rotate(calc(-1 * var(--tool-angle))) translate(-50%, -50%);
+  animation: tools-orbit-counter 38s linear infinite;
+  will-change: transform;
+}
+
+.tool-orbit:hover .tool-orbit-spin,
+.tool-orbit:hover .tool-orbit-counter {
+  animation-play-state: paused;
+}
+
+.tool-logo {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklch, var(--border) 85%, transparent);
+  border-radius: 1rem;
+  box-shadow: 0 10px 26px -14px color-mix(in oklch, var(--foreground) 38%, transparent);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.tool-logo img {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+
+.tool-orbit-position:hover .tool-logo {
+  border-color: var(--primary);
+  transform: scale(1.1);
+}
+
+.tool-orbit-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  width: 6.25rem;
+  height: 6.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid color-mix(in oklch, var(--primary) 24%, transparent);
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--background) 88%, transparent);
+  box-shadow: 0 14px 44px -24px color-mix(in oklch, var(--primary) 55%, transparent);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes tools-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tools-orbit-counter {
+  from {
+    transform: rotate(calc(-1 * var(--tool-angle))) translate(-50%, -50%);
+  }
+
+  to {
+    transform: rotate(calc(-1 * var(--tool-angle) - 360deg)) translate(-50%, -50%);
+  }
+}
+
+@media (max-width: 380px) {
+  .tool-orbit {
+    --orbit-radius: 5.75rem;
+  }
+
+  .tool-logo {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+  }
+
+  .tool-logo img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .tool-orbit-center {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -324,5 +469,10 @@ body {
 
   .ripple {
     display: none;
+  }
+
+  .tool-orbit-spin,
+  .tool-orbit-counter {
+    animation: none;
   }
 }
