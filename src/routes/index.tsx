@@ -28,31 +28,6 @@ import {
 
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Vincent Plaza — Workflow and AI Automation Specialist" },
-      {
-        name: "description",
-        content:
-          "Zapier, Make.com and n8n workflows, API integrations and AI automations that save businesses hundreds of manual hours.",
-      },
-      { property: "og:title", content: "Vincent Plaza — Workflow and AI Automation Specialist" },
-      {
-        property: "og:description",
-        content:
-          "Zapier, Make.com and n8n workflows, API integrations and AI automations that save businesses hundreds of manual hours.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Vincent Plaza" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Vincent Plaza — Workflow and AI Automation Specialist" },
-      {
-        name: "twitter:description",
-        content:
-          "Zapier, Make.com and n8n workflows, API integrations and AI automations that save businesses hundreds of manual hours.",
-      },
-    ],
-  }),
   component: Index,
 });
 
@@ -114,6 +89,8 @@ type Project = {
   img?: string;
 };
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+
 const PROJECTS: Project[] = [
   {
     t: "Enterprise CRM Data Synchronization",
@@ -144,7 +121,7 @@ const PROJECTS: Project[] = [
       "Routes leads to automated email, human review, or an alternative contact",
       "Retries failed updates so no record is silently dropped",
     ],
-    img: "/images/AI Lead Capture, Qualificatio & Follow-Up.png",
+    img: asset("images/AI Lead Capture, Qualificatio & Follow-Up.png"),
   },
   {
     t: "Automated Lead Enrichment & Priority Routing",
@@ -155,7 +132,7 @@ const PROJECTS: Project[] = [
       "Splits into high and low priority paths with different actions",
       "Drafts and sends brand-consistent client emails automatically",
     ],
-    img: "/images/Zapier project 3 - Automated Leads Enrichment.png",
+    img: asset("images/Zapier project 3 - Automated Leads Enrichment.png"),
   },
   {
     t: "Asana CRM Lead Engagement Workflow",
@@ -166,7 +143,7 @@ const PROJECTS: Project[] = [
       "Timed follow-up emails with filters so prospects are never chased too often",
       "Client folders and documents generated without manual setup",
     ],
-    img: "/images/Zaoier project 2 - Asana CRM Lead Engagement Workflow in Zapier.png",
+    img: asset("images/Zaoier project 2 - Asana CRM Lead Engagement Workflow in Zapier.png"),
   },
   {
     t: "AI Lead Qualification with Gemini",
@@ -535,7 +512,7 @@ function Index() {
                   <div className="absolute bottom-0 h-[78%] w-[82%] rounded-t-full border border-primary/20 bg-primary/5" aria-hidden="true" />
                   <div className="absolute bottom-[8%] left-[4%] hidden h-px w-20 bg-primary/40 xl:block" aria-hidden="true" />
                   <img
-                    src="/images/vincent-headshot.webp"
+                    src=asset("images/vincent-headshot.webp")
                     alt="Vincent Plaza, Workflow and AI Automation Specialist"
                     width="1254"
                     height="1254"
