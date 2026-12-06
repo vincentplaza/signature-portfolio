@@ -512,7 +512,7 @@ function Index() {
                   <div className="absolute bottom-0 h-[78%] w-[82%] rounded-t-full border border-primary/20 bg-primary/5" aria-hidden="true" />
                   <div className="absolute bottom-[8%] left-[4%] hidden h-px w-20 bg-primary/40 xl:block" aria-hidden="true" />
                   <img
-                    src={asset("images/vincent-headshot.webp")}
+                    src={asset("images/vincent-headshot.webp.png")}
                     alt="Vincent Plaza, Workflow and AI Automation Specialist"
                     width="1254"
                     height="1254"
