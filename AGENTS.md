@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Images
+- App images live in `public/images/` (tool logos in `public/images/tools/`) and are referenced as URL-encoded `/images/...` paths, never Lovable CDN `/__l5e/` URLs — the site is also deployed independently to Cloudflare Pages, where those URLs don't resolve.

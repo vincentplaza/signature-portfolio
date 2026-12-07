@@ -144,7 +144,7 @@ const PROJECTS: Project[] = [
       "Routes leads to automated email, human review, or an alternative contact",
       "Retries failed updates so no record is silently dropped",
     ],
-    img: "/images/AI Lead Capture, Qualificatio & Follow-Up.png",
+    img: "/images/AI%20Lead%20Capture%2C%20Qualificatio%20%26%20Follow-Up.png",
   },
   {
     t: "Automated Lead Enrichment & Priority Routing",
@@ -155,7 +155,7 @@ const PROJECTS: Project[] = [
       "Splits into high and low priority paths with different actions",
       "Drafts and sends brand-consistent client emails automatically",
     ],
-    img: "/images/Zapier project 3 - Automated Leads Enrichment.png",
+    img: "/images/Zapier%20project%203%20-%20Automated%20Leads%20Enrichment.png",
   },
   {
     t: "Asana CRM Lead Engagement Workflow",
@@ -166,7 +166,7 @@ const PROJECTS: Project[] = [
       "Timed follow-up emails with filters so prospects are never chased too often",
       "Client folders and documents generated without manual setup",
     ],
-    img: "/images/Zaoier project 2 - Asana CRM Lead Engagement Workflow in Zapier.png",
+    img: "/images/Zaoier%20project%202%20-%20Asana%20CRM%20Lead%20Engagement%20Workflow%20in%20Zapier.png",
   },
   {
     t: "AI Lead Qualification with Gemini",
@@ -177,7 +177,7 @@ const PROJECTS: Project[] = [
       "High, medium and low priority leads each get their own email and owner alert",
       "The agent's reasoning is saved back to the sheet for review",
     ],
-    // No matching n8n/Gemini image has been added to public/images yet.
+    img: "/images/Screenshot%202026-12-05%20030612.png",
   },
 ];
 
@@ -206,16 +206,16 @@ type Tool = {
 };
 
 const TOOLS: Tool[] = [
-  { name: "Zapier", Icon: Zap },
-  { name: "Make.com", Icon: Webhook },
-  { name: "n8n", Icon: GitBranch },
-  { name: "Power Automate", Icon: ArrowRight },
-  { name: "OpenAI", Icon: Braces },
-  { name: "HubSpot", Icon: MailCheck },
-  { name: "HighLevel", Icon: ExternalLink },
-  { name: "Airtable", Icon: LayoutGrid },
-  { name: "Notion", Icon: Menu },
-  { name: "Google Sheets", Icon: Table },
+  { name: "Zapier", logo: "/images/tools/zapier.svg" },
+  { name: "Make.com", logo: "/images/tools/make.svg" },
+  { name: "n8n", logo: "/images/tools/n8n.svg" },
+  { name: "Power Automate", logo: "/images/tools/power-automate.svg" },
+  { name: "OpenAI", logo: "/images/tools/openai.png" },
+  { name: "HubSpot", logo: "/images/tools/hubspot.svg" },
+  { name: "HighLevel", logo: "/images/tools/highlevel.png" },
+  { name: "Airtable", logo: "/images/tools/airtable.svg" },
+  { name: "Notion", logo: "/images/tools/notion.svg" },
+  { name: "Google Sheets", logo: "/images/tools/google-sheets.svg" },
   { name: "Webhooks", Icon: Webhook },
   { name: "REST APIs", Icon: Braces },
 ];
@@ -535,7 +535,7 @@ function Index() {
                   <div className="absolute bottom-0 h-[78%] w-[82%] rounded-t-full border border-primary/20 bg-primary/5" aria-hidden="true" />
                   <div className="absolute bottom-[8%] left-[4%] hidden h-px w-20 bg-primary/40 xl:block" aria-hidden="true" />
                   <img
-                    src="/images/vincent-headshot.webp"
+                    src="/images/vincent-headshot.webp.png"
                     alt="Vincent Plaza, Workflow and AI Automation Specialist"
                     width="1254"
                     height="1254"
