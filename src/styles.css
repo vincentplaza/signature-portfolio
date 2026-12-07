@@ -161,6 +161,10 @@
   box-shadow: 0 30px 100px -30px color-mix(in oklch, var(--primary) 35%, transparent);
 }
 
+.portrait-ring {
+  box-shadow: 0 30px 80px -30px color-mix(in oklch, var(--primary) 45%, transparent);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 56px;
