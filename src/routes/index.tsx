@@ -227,7 +227,7 @@ const TOOLS: Tool[] = [
 const CERTS = [
   "Zapier Certified Specialist",
   "Make Advanced Scenario Builder",
-  "Microsoft Power Automate Fundamentals",
+  "n8n Fundamentals",
   "API Integration Professional",
   "AI Prompt Engineering Specialist",
 ];
