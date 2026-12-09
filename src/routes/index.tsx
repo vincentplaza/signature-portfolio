@@ -213,7 +213,6 @@ const TOOLS: Tool[] = [
   { name: "Zapier", logo: "/images/tools/zapier.svg" },
   { name: "Make.com", logo: "/images/tools/make.svg" },
   { name: "n8n", logo: "/images/tools/n8n.svg" },
-  { name: "Power Automate", logo: "/images/tools/power-automate.svg" },
   { name: "OpenAI", logo: "/images/tools/openai.png" },
   { name: "HubSpot", logo: "/images/tools/hubspot.svg" },
   { name: "HighLevel", logo: "/images/tools/highlevel.png" },
