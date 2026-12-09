@@ -6,6 +6,8 @@ import {
   Braces,
   Check,
   ExternalLink,
+  FileText,
+  Maximize2,
   Mail,
   Menu,
   Moon,
@@ -20,7 +22,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import {
+  useCallback,
   useEffect,
+  useRef,
   useState,
   type CSSProperties,
    type ReactNode,
@@ -226,6 +230,65 @@ const CERTS = [
   "Microsoft Power Automate Fundamentals",
   "API Integration Professional",
   "AI Prompt Engineering Specialist",
+];
+
+type Certificate = {
+  title: string;
+  issuer: string;
+  date: string;
+  dateTime: string;
+  image: string;
+  thumb: string;
+  pdf: string;
+  width: number;
+  height: number;
+};
+
+const CERTIFICATES: Certificate[] = [
+  {
+    title: "No Code Automation with Zapier",
+    issuer: "Tara AI Community+",
+    date: "October 6, 2026",
+    dateTime: "2026-10-06",
+    image: "/images/certificates/zapier.jpg",
+    thumb: "/images/certificates/zapier-thumb.jpg",
+    pdf: "/images/certificates/zapier.pdf",
+    width: 1600,
+    height: 1131,
+  },
+  {
+    title: "No Code Automation with Make.com",
+    issuer: "Tara AI Community+",
+    date: "October 21, 2026",
+    dateTime: "2026-10-21",
+    image: "/images/certificates/make.jpg",
+    thumb: "/images/certificates/make-thumb.jpg",
+    pdf: "/images/certificates/make.pdf",
+    width: 1482,
+    height: 1048,
+  },
+  {
+    title: "AI Automation with n8n",
+    issuer: "Tara AI Community+",
+    date: "November 11, 2026",
+    dateTime: "2026-11-11",
+    image: "/images/certificates/n8n.jpg",
+    thumb: "/images/certificates/n8n-thumb.jpg",
+    pdf: "/images/certificates/n8n.pdf",
+    width: 1600,
+    height: 1131,
+  },
+  {
+    title: "Prompt Engineering",
+    issuer: "Tara AI Community+",
+    date: "November 11, 2026",
+    dateTime: "2026-11-11",
+    image: "/images/certificates/prompt-engineering.jpg",
+    thumb: "/images/certificates/prompt-engineering-thumb.jpg",
+    pdf: "/images/certificates/prompt-engineering.pdf",
+    width: 1600,
+    height: 1131,
+  },
 ];
 
 const CONTACTS = [
@@ -469,6 +532,149 @@ function ProjectPoints({ points }: { points: string[] }) {
   );
 }
 
+function CertificatePreview({ certificate, onClose }: { certificate: Certificate; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus();
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${certificate.title} certificate`}
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-background/90 p-4 backdrop-blur-md animate-in fade-in duration-200 sm:p-8"
+      onClick={onClose}
+    >
+      <div
+        className="flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl animate-in zoom-in-95 duration-200"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-b border-border px-5 py-4 sm:px-6">
+          <div className="min-w-0">
+            <p className="truncate font-display text-2xl leading-tight">{certificate.title}</p>
+            <p className="mt-1 truncate text-xs text-muted-foreground">
+              {certificate.issuer} · {certificate.date}
+            </p>
+          </div>
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close certificate preview"
+            className="press grid size-11 shrink-0 place-items-center rounded-full border border-border/80 transition-colors hover:border-primary/50 hover:text-primary"
+          >
+            <X className="size-5" aria-hidden="true" />
+          </button>
+        </div>
+        <div className="min-h-0 flex-1 overflow-auto bg-muted/50 p-3 sm:p-5">
+          <img
+            src={certificate.image}
+            alt={`${certificate.title} certificate of completion awarded to Vincent Plaza by ${certificate.issuer} on ${certificate.date}`}
+            width={certificate.width}
+            height={certificate.height}
+            className="mx-auto h-auto w-full rounded-lg border border-border/70"
+          />
+        </div>
+        <div className="flex justify-end border-t border-border px-5 py-4 sm:px-6">
+          <a
+            href={certificate.pdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-xs font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+          >
+            <FileText className="size-4" aria-hidden="true" />
+            Open original PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Certifications() {
+  const [active, setActive] = useState<Certificate | null>(null);
+  const close = useCallback(() => setActive(null), []);
+
+  return (
+    <section id="certifications" className="scroll-mt-8 border-t border-border">
+      <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 md:py-32">
+        <SectionHead tag="certifications" title="Certifications & Professional Development" />
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {CERTIFICATES.map((certificate, index) => (
+            <article
+              key={certificate.title}
+              className="reveal group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors duration-300 hover:border-primary/45"
+              style={{ transitionDelay: `${index * 60}ms` }}
+            >
+              <button
+                type="button"
+                onClick={() => setActive(certificate)}
+                aria-label={`View larger preview of ${certificate.title} certificate`}
+                className="project-image relative block border-b border-border bg-muted/50 p-3"
+              >
+                <img
+                  src={certificate.thumb}
+                  alt={`${certificate.title} certificate`}
+                  width={certificate.width}
+                  height={certificate.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto w-full rounded-lg border border-border/70"
+                />
+                <span className="absolute bottom-5 right-5 grid size-9 place-items-center rounded-full border border-border/70 bg-background/85 text-foreground opacity-0 shadow-lg backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden="true">
+                  <Maximize2 className="size-4" />
+                </span>
+              </button>
+              <div className="flex flex-1 flex-col p-6">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-primary">{certificate.issuer}</p>
+                <h3 className="mt-3 font-display text-2xl font-normal leading-tight">{certificate.title}</h3>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Completed <time dateTime={certificate.dateTime}>{certificate.date}</time>
+                </p>
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => setActive(certificate)}
+                    className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold transition-colors hover:text-primary"
+                  >
+                    <Maximize2 className="size-3.5" aria-hidden="true" />
+                    Preview
+                  </button>
+                  <a
+                    href={certificate.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open original ${certificate.title} certificate PDF`}
+                    className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    <FileText className="size-3.5" aria-hidden="true" />
+                    Original PDF
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+      {active && <CertificatePreview certificate={active} onClose={close} />}
+    </section>
+  );
+}
+
 function Index() {
   const progress = useEffects();
   const featuredProjects = PROJECTS.filter((project) => !project.img);
@@ -699,6 +905,8 @@ function Index() {
             </div>
           </div>
         </section>
+
+        <Certifications />
 
         <section id="work" className="scroll-mt-8 border-y border-border bg-card/35">
           <div className="mx-auto max-w-7xl px-6 py-24 sm:px-10 md:py-32">

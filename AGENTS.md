@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Images
-- App images live in `public/images/` (tool logos in `public/images/tools/`) and are referenced as URL-encoded `/images/...` paths, never Lovable CDN `/__l5e/` URLs — the site is also deployed independently to Cloudflare Pages, where those URLs don't resolve.
+- App images live in `public/images/` (tool logos in `public/images/tools/`, certificate previews and their original PDFs in `public/images/certificates/`) and are referenced as URL-encoded `/images/...` paths, never Lovable CDN `/__l5e/` URLs — the site is also deployed independently to Cloudflare Pages, where those URLs don't resolve.
