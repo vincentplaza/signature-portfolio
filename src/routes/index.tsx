@@ -227,7 +227,6 @@ const CERTS = [
   "Zapier Certified Specialist",
   "Make Advanced Scenario Builder",
   "n8n Fundamentals",
-  "API Integration Professional",
   "AI Prompt Engineering Specialist",
 ];
 
