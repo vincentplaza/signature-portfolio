@@ -703,6 +703,9 @@ function Index() {
 
           <section aria-labelledby="hero-title" className="relative">
             <div className="grid-bg absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true">
+              <div className="grid-lights absolute inset-0" />
+            </div>
             <div className="relative mx-auto max-w-[1320px] px-5 sm:px-10">
               <div className="grid min-h-[660px] items-center gap-10 pb-12 pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:pb-0 lg:pt-0">
                 <div className="reveal relative z-20 py-6 lg:py-20">
@@ -925,7 +928,7 @@ function Index() {
                     <ProjectPoints points={project.points} />
                   </div>
                   {project.metric && (
-                    <div className="metric-grid flex min-h-52 flex-col justify-between border-t border-border bg-primary/5 p-7 md:p-8 lg:border-l lg:border-t-0">
+                    <div className="metric-grid grid-lights grid-lights-sm relative isolate overflow-hidden flex min-h-52 flex-col justify-between border-t border-border bg-primary/5 p-7 md:p-8 lg:border-l lg:border-t-0">
                       <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">Measured impact</span>
                       <div className="mt-10">
                         <div className="font-display text-7xl leading-none tracking-tight text-primary">{project.metric[0]}</div>
@@ -983,33 +986,33 @@ function Index() {
           </div>
         </section>
 
-        <section id="book" aria-labelledby="book-title" className="scroll-mt-8 border-t border-border bg-card/35">
-          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 sm:px-10 md:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-            <div className="reveal">
+        <section id="book" aria-labelledby="book-title" className="mx-auto max-w-7xl scroll-mt-8 px-4 pb-10 sm:px-6 md:pb-14">
+          <div className="reveal grid items-center gap-8 rounded-[1.5rem] border border-border bg-card/35 p-6 sm:p-8 md:grid-cols-[1fr_minmax(0,380px)] md:gap-10">
+            <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">// book a call</p>
-              <h2 id="book-title" className="mt-6 text-balance font-display text-4xl font-normal leading-[1.05] tracking-tight md:text-5xl">
+              <h2 id="book-title" className="mt-4 text-balance font-display text-2xl font-normal leading-tight tracking-tight md:text-3xl">
                 Book a 30-minute call
               </h2>
-              <p className="mt-6 max-w-md leading-7 text-muted-foreground">
+              <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
                 Pick a time that suits you and we'll talk through what you'd like to automate.
               </p>
               <a
                 href={CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press group mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+                className="press group mt-6 inline-flex min-h-11 items-center gap-2.5 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/60 hover:text-primary"
               >
                 <CalendarDays className="size-4" aria-hidden="true" />
                 Open in Calendly
                 <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </div>
-            <div className="reveal overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-xl">
+            <div className="calendly-frame overflow-hidden rounded-2xl border border-border">
               <iframe
                 src={`${CALENDLY_URL}?hide_gdpr_banner=1`}
                 title="Book a 30-minute call with Vincent Plaza on Calendly"
                 loading="lazy"
-                className="block h-[700px] w-full border-0"
+                className="block h-[440px] w-full border-0"
               />
             </div>
           </div>
