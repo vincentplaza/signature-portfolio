@@ -4,6 +4,7 @@ import {
   ArrowUp,
   ArrowUpRight,
   Braces,
+  CalendarDays,
   Check,
   ExternalLink,
   FileText,
@@ -30,6 +31,8 @@ import {
    type ReactNode,
 } from "react";
 
+
+const CALENDLY_URL = "https://calendly.com/vincenttop1cle/30min";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -977,6 +980,38 @@ function Index() {
                 </figcaption>
               </figure>
             ))}
+          </div>
+        </section>
+
+        <section id="book" aria-labelledby="book-title" className="scroll-mt-8 border-t border-border bg-card/35">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 sm:px-10 md:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+            <div className="reveal">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">// book a call</p>
+              <h2 id="book-title" className="mt-6 text-balance font-display text-4xl font-normal leading-[1.05] tracking-tight md:text-5xl">
+                Book a 30-minute call
+              </h2>
+              <p className="mt-6 max-w-md leading-7 text-muted-foreground">
+                Pick a time that suits you and we'll talk through what you'd like to automate.
+              </p>
+              <a
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press group mt-9 inline-flex min-h-12 items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                <CalendarDays className="size-4" aria-hidden="true" />
+                Open in Calendly
+                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+            </div>
+            <div className="reveal overflow-hidden rounded-[1.5rem] border border-border bg-white shadow-xl">
+              <iframe
+                src={`${CALENDLY_URL}?hide_gdpr_banner=1`}
+                title="Book a 30-minute call with Vincent Plaza on Calendly"
+                loading="lazy"
+                className="block h-[700px] w-full border-0"
+              />
+            </div>
           </div>
         </section>
 
